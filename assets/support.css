@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #1f1c1b;
+  background: #f4f1ed;
+  --muted: #5f5853;
+  --teal: #145c51;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top right, #ffe2c6, transparent 55%),
+    radial-gradient(ellipse at top left, #d3f1ea, transparent 55%);
+  line-height: 1.5;
+}
+
+.support {
+  width: min(68rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 8vw, 7rem) 2rem;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+h1 {
+  margin: 1rem 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1.125rem, 4vw, 2rem);
+  background: #fff;
+  border: 1px solid #e5ded7;
+  border-radius: 1.5rem;
+  box-shadow: 0 1rem 3rem rgb(31 28 27 / 8%);
+}
+
+form, .fields {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+input, textarea, button {
+  font: inherit;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #827a74;
+  border-radius: 0.625rem;
+  background: #fcfaf8;
+  color: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: var(--teal);
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  background: #0d453c;
+}
+
+button[type="reset"] {
+  background: #f4f1ed;
+  color: inherit;
+}
+
+button[type="reset"]:hover {
+  background: #eae4de;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.email-note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5ded7;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 36rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 54rem) {
+  .support {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
